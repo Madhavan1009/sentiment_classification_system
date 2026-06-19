@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+data/raw/aclImdb/
+data/processed/*.csv
+# Keep the trained artifacts OUT of git if large; for this project they are small
+# enough to commit so the EC2 box can serve immediately. Comment out to exclude:
+# models/*.keras
+# models/*.pkl

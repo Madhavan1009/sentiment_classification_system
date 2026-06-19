@@ -1,0 +1,17 @@
+# Phase 13 - systemd unit so the API keeps running after you log out.
+# Copy to /etc/systemd/system/sentiment-api.service, then:
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now sentiment-api
+[Unit]
+Description=Sentiment Classification FastAPI service
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/sentiment_classification_system
+Environment=TF_CPP_MIN_LOG_LEVEL=3
+ExecStart=/home/ubuntu/sentiment_classification_system/.venv/bin/uvicorn src.api.app:app --host 0.0.0.0 --port 8000
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
